@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusion-api"
+version = "0.9.5"
+description = "Declarative, zero-boilerplate Python CRUD and multi-tenant SDK for Sophos Fusion APIs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Dimitar (Mitko) Nikolov", email = "64950352+Mitko-n@users.noreply.github.com" }
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1,<1.0.0",
+    "httpx-retries>=0.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=5.0",
+    "pytest-httpx>=0.30.0",
+    "PyYAML>=6.0",
+    "ruff>=0.3.0",
+    "pyright>=1.1.0",
+]
+examples = [
+    "utils-api>=0.9.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/Mitko-n/fusion-api"
+Documentation = "https://github.com/Mitko-n/fusion-api/tree/main/docs"
+Repository = "https://github.com/Mitko-n/fusion-api"
+Issues = "https://github.com/Mitko-n/fusion-api/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fusion_api*"]
+
+[tool.setuptools.package-data]
+fusion_api = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--import-mode=importlib"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: optional read-only contract tests against a configured Sophos tenant"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src"]
+exclude = [".venv", "venv", ".git", "build", "dist", "docs/.sophos_fusion_api_docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/**" = ["F401", "BLE001", "E402", "F841"]
+"*.ipynb" = ["E402", "F401", "F811", "T201", "F841", "RUF019"]
+"tests/**" = ["SIM300"]
+
+[tool.pyright]
+include = ["src/fusion_api", "tests"]
+extraPaths = ["src"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"

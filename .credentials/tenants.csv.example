@@ -1,0 +1,3 @@
+name,showAs,id,apiHost
+Tenant Alpha,Tenant Alpha,00000000-0000-0000-0000-000000000001,https://api-eu01.central.sophos.com
+Tenant Beta,Tenant Beta,00000000-0000-0000-0000-000000000002,https://api-us03.central.sophos.com

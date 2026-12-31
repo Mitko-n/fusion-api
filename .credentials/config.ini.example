@@ -1,0 +1,11 @@
+[tenant]
+client_id = your_tenant_client_id
+client_secret = your_tenant_client_secret
+
+[partner]
+client_id = your_partner_client_id
+client_secret = your_partner_client_secret
+
+[organization]
+client_id = your_org_client_id
+client_secret = your_org_client_secret

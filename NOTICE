@@ -1,0 +1,35 @@
+THIRD-PARTY SPECIFICATIONS AND TRADEMARK NOTICE
+=================================================
+
+1. Project License Scope (MIT)
+------------------------------
+The MIT License in the accompanying LICENSE file applies to the original source
+code, tests, example scripts/notebooks, and documentation authored for this
+project (`src/fusion_api/`, including `fusion_api.multitenant`, `tests/`, `examples/`,
+`README.md`, and `docs/`, excluding third-party specifications listed below).
+
+2. Third-Party OpenAPI & GraphQL Specifications
+-----------------------------------------------
+The reference specifications in `docs/.sophos_fusion_api_docs/` (OpenAPI YAML and
+GraphQL schema files) are derived from Sophos documentation and remain the
+proprietary intellectual property of Sophos Ltd. (see the official Sophos Fusion
+API Reference at https://developer.sophos.com/).
+
+Those files are included strictly as local API references and test fixtures and
+are not covered by the project's MIT License. Redistributing or using Sophos
+documentation outside your authorized terms remains subject to Sophos Ltd.'s
+terms of use.
+
+3. Proprietary Credentials & Environment Data
+---------------------------------------------
+Any local credential files or environment-specific tenant inventories (such as
+`.credentials/config.ini` and tenant CSV files) contain proprietary or sensitive
+operational data, are excluded from source distribution, and are not covered by
+the MIT License.
+
+4. Trademarks & Non-Affiliation
+-------------------------------
+This project (`fusion-api`) is an independent, unofficial client library and is
+not affiliated with, endorsed by, sponsored by, or supported by Sophos Ltd.
+"Sophos" and "Sophos Fusion" are trademarks or registered trademarks of
+Sophos Ltd.
